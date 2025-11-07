@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>神秘立冬礼物</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(180deg, #f7faff 0%, #e5f2ff 100%);
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    position: relative;
+  }
+
+  h1 {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fffc;
+    font-size: 2em;
+    text-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    z-index: 1000;
+  }
+
+  .card {
+    position: absolute;
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #333;
+    box-shadow: 0 0 15px rgba(255,100,150,0.4);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8) rotate(0deg);
+    transition: all 2s ease-in-out;
+    left: 50%;
+    top: 50%;
+  }
+
+  .card.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .snowflake {
+    position: absolute;
+    top: -10px;
+    color: #fff;
+    opacity: 0.8;
+    animation: fall linear infinite;
+    pointer-events: none;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0.3; }
+  }
+</style>
+</head>
+<body>
+  <h1>❄️ 神秘立冬礼物 ❄️</h1>
+
+  <script>
+  const baseMessages = [
+    "期待下一次见面", "我想你了", "愿所有烦恼都消失", "珍惜每一刻",
+    "记得好好吃饭", "保持好心情", "早点休息", "好好爱自己", "顺顺利利",
+    "每天都要元气满满", "今天过得开心", "梦想成真", "天冷了，多穿衣服",
+    "别熬夜", "记得吃水果", "多喝水", "你超棒的", "要相信自己", "保持微笑呀",
+    "金榜题名", "学会爱自己", "立冬快乐"
+  ];
+
+  const totalCards = 200;
+  const container = document.body;
+  const cards = [];
+
+  const appearInterval = 80; // 每张出现的间隔（越大越慢）
+  const heartScale = Math.min(window.innerWidth, window.innerHeight) / 40;
+  const centerX = window.innerWidth / 2;
+  const centerY = window.innerHeight / 2 + 30;
+
+  // 创建卡片并依次沿爱心路径出现
+  for (let i = 0; i < totalCards; i++) {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.textContent = baseMessages[Math.floor(Math.random() * baseMessages.length)];
+    container.appendChild(card);
+    cards.push(card);
+
+    const delay = i * appearInterval;
+
+    setTimeout(() => {
+      card.classList.add("show");
+
+      // 计算爱心曲线
+      const t = (i / totalCards) * Math.PI * 2;
+      const x = 16 * Math.pow(Math.sin(t), 3);
+      const y = 13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t);
+      const left = centerX + x * heartScale;
+      const top = centerY - y * heartScale;
+
+      // 添加层叠透视感
+      const rotate = -10 + Math.random() * 20;
+
+      card.style.transition = "all 3s ease-in-out";
+      card.style.left = left + "px";
+      card.style.top = top + "px";
+      card.style.transform = `translate(-50%, -50%) rotate(${rotate}deg)`;
+      card.style.zIndex = i; // 模拟深度
+    }, delay);
+  }
+
+  // 全部显示完后停留3秒再散开
+  const totalTime = totalCards * appearInterval + 3000;
+  setTimeout(() => {
+    cards.forEach(card => {
+      card.style.transition = "all 5s ease-in-out";
+      card.style.left = Math.random() * window.innerWidth + "px";
+      card.style.top = Math.random() * window.innerHeight + "px";
+      card.style.transform = `translate(-50%, -50%) rotate(${Math.random() * 360}deg) scale(1.1)`;
+      card.style.opacity = 0.8;
+    });
+  }, totalTime);
+
+  // 雪花效果
+  for (let i = 0; i < 100; i++) {
+    const snow = document.createElement("div");
+    snow.className = "snowflake";
+    snow.textContent = "❅";
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = 10 + Math.random() * 14 + "px";
+    snow.style.animationDuration = 4 + Math.random() * 6 + "s";
+    snow.style.animationDelay = Math.random() * 5 + "s";
+    container.appendChild(snow);
+  }
+  </script>
+</body>
+</html>
